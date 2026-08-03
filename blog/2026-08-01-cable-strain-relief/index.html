@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en-us"><head>
+  <meta charset="utf-8">
+  <title>Edi Liberato blog</title>
+
+  <!-- mobile responsive meta -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="CadQuery model for an audio cable strain relief resin injection mold, revisited ten years later with reflections on parametric CAD, code quality, and engineering.">
+  <meta name="author" content="Edi Liberato">
+  <meta name="generator" content="Hugo 0.164.0">
+
+  <!-- plugins -->
+  
+  <link rel="stylesheet" href="https://eddieliberato.github.io/plugins/bootstrap/bootstrap.min.css">
+  
+  <link rel="stylesheet" href="https://eddieliberato.github.io/plugins/themify-icons/themify-icons.css">
+  
+
+  <!-- Main Stylesheet -->
+  
+  <link rel="stylesheet" href="https://eddieliberato.github.io/scss/style.min.css" media="screen">
+
+  <!--Favicon-->
+  <link rel="shortcut icon" href="https://eddieliberato.github.io/images/favicon.png" type="image/x-icon">
+  <link rel="icon" href="https://eddieliberato.github.io/images/favicon.png" type="image/x-icon">
+
+  
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+ 
+  
+
+</head>
+
+<body>
+<!-- preloader start -->
+<div class="preloader">
+  
+</div>
+<!-- preloader end -->
+<!-- navigation -->
+<header class="navigation">
+  <div class="container">
+    
+    <nav class="navbar navbar-expand-lg navbar-white bg-transparent border-bottom pl-0">
+      <a class="navbar-brand mobile-view" href="https://eddieliberato.github.io/"><img class="img-fluid"
+          src="https://eddieliberato.github.io/images/logo.png" alt="Edi Liberato blog"></a>
+      <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navigation">
+        <i class="ti-menu"></i>
+      </button>
+
+      <div class="collapse navbar-collapse text-center" id="navigation">
+        <div class="desktop-view">
+          <ul class="navbar-nav mr-auto">
+            
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.youtube.com/user/eddiekvh"><i class="ti-youtube"></i></a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link" href="https://github.com/eddieliberato"><i class="ti-github"></i></a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.instagram.com/eddieliberato"><i class="ti-instagram"></i></a>
+            </li>
+            
+          </ul>
+        </div>
+
+        <a class="navbar-brand mx-auto desktop-view" href="https://eddieliberato.github.io/"><img class="img-fluid"
+            src="https://eddieliberato.github.io/images/logo.png" alt="Edi Liberato blog"></a>
+
+        <ul class="navbar-nav">
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="https://eddieliberato.github.io/about">About</a>
+          </li>
+          
+          
+        </ul>
+
+        
+        <!-- search -->
+        <div class="search pl-lg-4">
+          <button id="searchOpen" class="search-btn"><i class="ti-search"></i></button>
+          <div class="search-wrapper">
+            <form action="https://eddieliberato.github.io//search" class="h-100">
+              <input class="search-box px-4" id="search-query" name="s" type="search" placeholder="Type & Hit Enter...">
+            </form>
+            <button id="searchClose" class="search-close"><i class="ti-close text-dark"></i></button>
+          </div>
+        </div>
+        
+
+        
+      </div>
+    </nav>
+  </div>
+</header>
+<!-- /navigation -->
+
+<section class="section-sm">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 mx-auto">
+        
+        <a href="/categories/cad"
+          class="text-primary">Cad</a>
+        
+        <h2>Cable Strain Relief Mold in CadQuery, Ten Years Later</h2>
+        <div class="mb-3 post-meta">
+          <span>By Edi Liberato</span>
+          
+          <span class="border-bottom border-primary px-2 mx-1"></span>
+          <span>03 August 2026</span>
+          
+        </div>
+        
+        <img src="https://eddieliberato.github.io/images/post/2026-08-cable-strain-relief/strain-relief.svg" class="img mb-4" alt="Cable Strain Relief Mold in CadQuery, Ten Years Later">
+        
+        <div class ="tags-border">
+          <div class="content mb-3">
+            <p>Why do I keep a blog? I get this question quite often from people who Google my name and discover that I have a blog. So here&rsquo;s the long answer</p>
+<p>The opening drawing you see above is a resin mold for a prototype of a right-angle strain relief for 3.5 mm audio plugs that I designed roughly ten years ago (around 2016–2017). At the time, I already had professional experience with point-and-click 3D CAD packages, but to me that was the past. Text-based CAD had to be the future. I wasn&rsquo;t anticipating the<a href="https://en.wikipedia.org/wiki/Large_language_model">Large Language Model</a> revolution, but I wanted to explore the possibility of having something similar to<a href="https://en.wikipedia.org/wiki/Test-driven_development">Test-Driven Development</a> for mechanical design.</p>
+<p>Think about an aircraft project and all its complexity. In aerospace, moving from the Imperial system to the Metric system is often seen as unfeasible because of all the issues that could arise from such a change. Now imagine a more utopian world where the entire project was text-based and all the tests were written accordingly. An<a href="https://en.wikipedia.org/wiki/AI_agent">AI agent</a> could analyze the project and quickly identify all the pain points that would emerge from such a large-scale refactoring.</p>
+<p>The aerospace industry is highly regulated, and for that reason it will probably never change, some might argue; I know, I have been there. But large engineering projects could, at least in principle, benefit from having their specifications expressed in a form that can be automatically verified. If the design evolves, the tests should tell you whether it still satisfies the requirements. That was my mindset at the time, and it was the reason I moved away from commercial, mouse-driven CAD packages.</p>
+<p>In that context, I simply wanted to gain more experience writing code to generate 3D models, and I happened to need a cable strain relief. I used CadQuery to create the mold for a resin prototype and posted it online. It was a very simple project, and my coding skills were still quite limited. Yet the internet somehow found it, liked it, and the rest is history.</p>
+<p>That model stayed on CadQuery&rsquo;s GitHub front page for many years and was only removed recently. Nevertheless, even today, almost ten years later, if you Google &ldquo;cadquery&rdquo; and switch to the Images tab, there&rsquo;s a good chance you&rsquo;ll still see that model.</p>
+
+
+
+
+<img src="/blog/2026-08-01-cable-strain-relief/cadquery-on-google_hu_adf145a0b6a9251e.png"
+     alt="cadquery on google images"
+     style="max-width:100%; height:auto;"
+     loading="lazy">
+
+<p>To be more explicit about why I write blog posts: <strong>people might find interesting the same things that I find interesting.</strong></p>
+<p>Sometimes it&rsquo;s fun to randomly stumble across something you created years ago. A good example of this is the<a href="https://enganddesign.blogspot.com/2013/05/fator-de-compressibilidade-para-o-ar.html">HP-50g code to compute air compressibility factor</a> that I&rsquo;ve written in<a href="https://en.wikipedia.org/wiki/RPL_(programming_language)">RPL</a> around 2010. At some point, someone found it and uploaded it to<a href="https://www.hpcalc.org/details/7404">hpcalc.org</a>.</p>
+<pre tabindex="0"><code>&lt;&lt; HEAD(INFORM(&#34;air compressibility factor&#34;,{{&#34;T:&#34;,&#34;Kelvin&#34;,0},{&#34;P:&#34;,&#34;bar&#34;,0}},{1,0},{},{})) \-&gt; L
+    &lt;&lt; L(1) -&gt; T
+        &lt;&lt; L(2) -&gt; P
+            &lt;&lt; 1|&gt;Z ; P/37.71|&gt;Pr ; T/132.65|&gt;Tr ; .00001|&gt;Ge ;
+            DO .08664*Pr/(Z*Tr)|&gt;k ; 1/(1-k)-4.9339796/Tr^1.5*(k/(1+k))|&gt;Zrk ; Z-Zrk|&gt;E ; Zrk|&gt;Z ;
+            UNTIL Ge&gt;E
+            END ; PURGE({&#39;E&#39;,&#39;Ge&#39;,&#39;Zrk&#39;,&#39;k&#39;,&#39;Tr&#39;,&#39;Pr&#39;}) ; Z
+        &gt;&gt;
+    &gt;&gt;
+&gt;&gt;
+</code></pre><p>That&rsquo;s the main reason—but not the only one.</p>
+<p>A second reason is that <strong>my blog serves as a collection of snapshots from my hobby projects</strong>. Every now and then, it&rsquo;s nice to look back and think, &ldquo;Oh geez, I remember this one.&rdquo; The strain relief project is a perfect example. Recently, I had to design another strain relief for a different project involving a power cord, which I may write about in the future.</p>
+<p><strong>What is a cable strain relief?</strong> If you&rsquo;ve read this far and are asking yourself that question, chances are you&rsquo;ve seen one before without realizing it. In a connector, it is  the part that provides the transition between the stiff metallic plug and the flexible cable. A very common implementation is the slotted, tapered plastic sleeve found on many patch cables, like the ones on this synth.</p>
+
+
+
+
+<img src="/blog/2026-08-01-cable-strain-relief/michel-didier-joomun-zPo9pPnUNdA-unsplash_hu_32fb2949654292af.jpg"
+     alt="synth photo"
+     style="max-width:100%; height:auto;"
+     loading="lazy">
+
+<p>When you repeatedly bend a cable, the sharper the bend, the faster you&rsquo;re gonna break it. That&rsquo;s why strain reliefs exist: they prevent sharp bends from occurring at the point where the cable meets the connector.</p>
+<p>Thinking like an engineer, imagine a rigid component connected directly to a flexible one. If you were to plot stiffness along their length, you&rsquo;d get an abrupt step. Ideally, you&rsquo;d want a smooth transition instead. A well-designed strain relief helps create that gradual change by distributing the bending over a longer section of the cable.</p>
+<p>Here was my attempt at doing exactly that:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="ch">#!/usr/bin/env python3</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">cadquery</span> <span class="k">as</span> <span class="nn">cq</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cadquery.vis</span> <span class="kn">import</span> <span class="n">show</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">### Audio Cable Right Angle Strain Relief Resin Mold Model (3.5mm connector)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">## Parameters</span>
+</span></span><span class="line"><span class="cl"><span class="n">fingerGrip_OD</span> <span class="o">=</span> <span class="mf">12.0</span>  <span class="c1"># mm, circunscribed diameter of the hexagonal part</span>
+</span></span><span class="line"><span class="cl"><span class="n">fingerGrip_l</span> <span class="o">=</span> <span class="mf">13.0</span>   <span class="c1"># mm, length of the hexagonal part</span>
+</span></span><span class="line"><span class="cl"><span class="n">fillet_back</span> <span class="o">=</span> <span class="mf">3.0</span>     <span class="c1"># mm, fillet at the back of the taper part (where the sprue goes)</span>
+</span></span><span class="line"><span class="cl"><span class="n">fillet_front</span> <span class="o">=</span> <span class="mf">1.0</span>    <span class="c1"># mm, fillet on the front face of the hex fingergrip (where the plug goes)</span>
+</span></span><span class="line"><span class="cl"><span class="n">backtaper_l</span> <span class="o">=</span> <span class="mf">10.0</span>    <span class="c1"># mm, controls how steep the taper on the back of the fingergrip is</span>
+</span></span><span class="line"><span class="cl"><span class="n">taper_angle</span> <span class="o">=</span> <span class="mf">25.0</span>    <span class="c1"># degress, controls how steep the taper on the back of the hexagon is</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">## Mold model</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># fingerGrip section: basically an hexagon extrusion with a glorified taper on the back</span>
+</span></span><span class="line"><span class="cl"><span class="n">cutblock</span> <span class="o">=</span> <span class="p">(</span><span class="n">cq</span><span class="o">.</span><span class="n">Workplane</span><span class="p">(</span><span class="s2">&#34;ZX&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="n">fingerGrip_OD</span><span class="p">,</span> <span class="n">fingerGrip_OD</span><span class="p">,</span> <span class="n">fingerGrip_OD</span><span class="p">,</span> <span class="n">centered</span><span class="o">=</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">            <span class="o">.</span><span class="n">faces</span><span class="p">(</span><span class="s2">&#34;&lt;Y&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">workplane</span><span class="p">(</span><span class="n">centerOption</span><span class="o">=</span><span class="s1">&#39;CenterOfBoundBox&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">fingerGrip_OD</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="o">.</span><span class="n">cutBlind</span><span class="p">(</span><span class="o">-</span><span class="n">fingerGrip_OD</span><span class="p">,</span> <span class="n">taper</span><span class="o">=</span><span class="n">taper_angle</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="p">)</span> <span class="c1"># this object is just to be used for boolean subtraction</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">cutblock</span> <span class="o">=</span> <span class="n">cutblock</span><span class="o">.</span><span class="n">translate</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="n">fingerGrip_l</span><span class="o">-</span><span class="mf">4.0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">fingergrip</span> <span class="o">=</span> <span class="p">(</span><span class="n">cq</span><span class="o">.</span><span class="n">Workplane</span><span class="p">(</span><span class="s2">&#34;ZX&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">polygon</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="n">fingerGrip_OD</span><span class="p">,</span> <span class="n">forConstruction</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">              <span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="n">fingerGrip_l</span><span class="p">)</span><span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="s2">&#34;&lt;Y&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="n">fillet_front</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">              <span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># taper + fillet on the fingerGrip feature (sprue side)</span>
+</span></span><span class="line"><span class="cl"><span class="n">fingergrip</span> <span class="o">=</span> <span class="p">(</span><span class="n">fingergrip</span> <span class="o">-</span> <span class="n">cutblock</span><span class="p">)</span><span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="s2">&#34;&gt;Y&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="n">fillet_back</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># feature at right angle with the connector meant to protect the cable: the strainrelief itself</span>
+</span></span><span class="line"><span class="cl"><span class="n">cone</span> <span class="o">=</span> <span class="p">(</span><span class="n">cq</span><span class="o">.</span><span class="n">Workplane</span><span class="p">(</span><span class="s2">&#34;YX&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">workplane</span><span class="p">(</span><span class="n">offset</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mf">1.4</span><span class="p">)</span><span class="o">.</span><span class="n">loft</span><span class="p">(</span><span class="n">combine</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Straight cylinder at the end of the cone. This secures the cable for the molding process</span>
+</span></span><span class="line"><span class="cl"><span class="n">cone</span> <span class="o">=</span> <span class="n">cone</span><span class="o">.</span><span class="n">faces</span><span class="p">(</span><span class="s2">&#34;&lt;Z&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">workplane</span><span class="p">(</span><span class="n">centerOption</span><span class="o">=</span><span class="s1">&#39;CenterOfBoundBox&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mf">1.4</span><span class="p">)</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">strainrelief</span> <span class="o">=</span> <span class="n">fingergrip</span> <span class="o">+</span> <span class="n">cone</span> 
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># model of the connector plug that will be encapsulate by the resin</span>
+</span></span><span class="line"><span class="cl"><span class="n">plug</span> <span class="o">=</span> <span class="p">(</span><span class="n">cq</span><span class="o">.</span><span class="n">Workplane</span><span class="p">(</span><span class="s2">&#34;front&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="o">.</span><span class="n">faces</span><span class="p">(</span><span class="s2">&#34;&lt;Y&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">workplane</span><span class="p">()</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mf">1.8</span><span class="p">)</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="o">.</span><span class="n">faces</span><span class="p">(</span><span class="s2">&#34;&lt;Y&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">workplane</span><span class="p">()</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mf">2.25</span><span class="p">)</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="o">.</span><span class="n">faces</span><span class="p">(</span><span class="s2">&#34;&lt;Y&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">workplane</span><span class="p">()</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mf">1.75</span><span class="p">)</span><span class="o">.</span><span class="n">workplane</span><span class="p">(</span><span class="n">offset</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mf">1.65</span><span class="p">)</span><span class="o">.</span><span class="n">loft</span><span class="p">(</span><span class="n">combine</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="o">.</span><span class="n">faces</span><span class="p">(</span><span class="s2">&#34;&lt;Y&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">workplane</span><span class="p">()</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)</span><span class="o">.</span><span class="n">workplane</span><span class="p">(</span><span class="n">offset</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">loft</span><span class="p">(</span><span class="n">combine</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># A small reservoir for resin + luer taper for the resin injection on the back of the taper part</span>
+</span></span><span class="line"><span class="cl"><span class="n">sprue</span> <span class="o">=</span> <span class="p">(</span><span class="n">fingergrip</span><span class="o">.</span><span class="n">faces</span><span class="p">(</span><span class="s2">&#34;&gt;Y&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">workplane</span><span class="p">(</span><span class="n">centerOption</span><span class="o">=</span><span class="s1">&#39;CenterOfBoundBox&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">         <span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="c1"># sprue </span>
+</span></span><span class="line"><span class="cl">         <span class="o">.</span><span class="n">faces</span><span class="p">(</span><span class="s2">&#34;&gt;Y&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">         <span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="c1"># small reservoir</span>
+</span></span><span class="line"><span class="cl">         <span class="o">.</span><span class="n">faces</span><span class="p">(</span><span class="s2">&#34;&gt;Y&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">         <span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mf">3.9</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">workplane</span><span class="p">(</span><span class="n">offset</span><span class="o">=</span><span class="mf">8.6</span><span class="p">)</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mf">4.9</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">loft</span><span class="p">(</span><span class="n">combine</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="c1"># luer taper</span>
+</span></span><span class="line"><span class="cl">         <span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># This was just make the indexing of the two sides easier (perhaps not needed)</span>
+</span></span><span class="line"><span class="cl"><span class="n">sphere_1</span><span class="o">=</span> <span class="n">cq</span><span class="o">.</span><span class="n">Workplane</span><span class="p">(</span><span class="s2">&#34;YZ&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="o">-</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">sphere</span><span class="p">(</span><span class="mf">2.5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">sphere_2</span><span class="o">=</span> <span class="n">cq</span><span class="o">.</span><span class="n">Workplane</span><span class="p">(</span><span class="s2">&#34;YZ&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">sphere</span><span class="p">(</span><span class="mf">2.5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># All the features that will be subtracted from the mold block</span>
+</span></span><span class="line"><span class="cl"><span class="n">cavity</span> <span class="o">=</span> <span class="n">strainrelief</span> <span class="o">+</span> <span class="n">plug</span> <span class="o">+</span> <span class="n">sprue</span> <span class="o">+</span> <span class="n">sphere_1</span> <span class="o">+</span> <span class="n">sphere_2</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># mold block</span>
+</span></span><span class="line"><span class="cl"><span class="n">block</span> <span class="o">=</span> <span class="n">cq</span><span class="o">.</span><span class="n">Workplane</span><span class="p">()</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">16.0</span><span class="p">,</span> <span class="mf">24.0</span><span class="p">,</span> <span class="mf">36.0</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="o">-</span><span class="mi">8</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># block with all the features subtracted</span>
+</span></span><span class="line"><span class="cl"><span class="n">mold</span> <span class="o">=</span> <span class="n">block</span> <span class="o">-</span> <span class="n">cavity</span> 
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">right_mold</span> <span class="o">=</span> <span class="n">mold</span><span class="o">.</span><span class="n">faces</span><span class="p">(</span><span class="s2">&#34;&lt;X&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">workplane</span><span class="p">(</span><span class="o">-</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">keepTop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">left_mold</span> <span class="o">=</span> <span class="n">mold</span><span class="o">.</span><span class="n">faces</span><span class="p">(</span><span class="s2">&#34;&gt;X&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">workplane</span><span class="p">(</span><span class="o">-</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">keepTop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">left_mold</span> <span class="o">=</span> <span class="n">left_mold</span><span class="o">.</span><span class="n">rotate</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">180</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mf">9.0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Show</span>
+</span></span><span class="line"><span class="cl"><span class="n">show</span><span class="p">(</span><span class="n">left_mold</span><span class="p">,</span> <span class="n">right_mold</span><span class="p">)</span>
+</span></span></code></pre></div><p>This code generates only the mold halves, but in the visualization below I added the plug assembly just for fun.</p>
+
+
+<div id="threejs-1785751016376438015"
+     class="threejs-viewer"
+     style="width: 100%;
+            height: 400px;"
+     data-src="/blog/2026-08-01-cable-strain-relief/strain_relief_mold.glb"
+     data-view=""
+     data-camx="0.6"
+     data-camy="0.4"
+     data-camz="-0.2">
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const container = document.getElementById('threejs-1785751016376438015');
+
+requestAnimationFrame(() => {
+  const width = container.offsetWidth || 600;
+  const height = container.offsetHeight || 400;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x1a1a1a);
+
+  const camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 100);
+  camera.position.set(0, 1, 3);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(width, height);
+  renderer.setPixelRatio(window.devicePixelRatio);
+  container.appendChild(renderer.domElement);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+
+  scene.add(new THREE.AmbientLight(0x404040));
+
+  const dirLight1 = new THREE.DirectionalLight(0xffffff, 5.0);
+  dirLight1.position.set(5, 5, 5);
+  scene.add(dirLight1);
+
+  const dirLight2 = new THREE.DirectionalLight(0xffffff, 2.0);
+  dirLight2.position.set(-5, -5, -5);
+  scene.add(dirLight2);
+
+  const loader = new GLTFLoader();
+  loader.load(
+    container.dataset.src,
+    (gltf) => {
+      const model = gltf.scene;
+      scene.add(model);
+
+      
+      const box = new THREE.Box3().setFromObject(model);
+      const size = box.getSize(new THREE.Vector3()).length();
+      const center = box.getCenter(new THREE.Vector3());
+      model.position.sub(center);
+
+      camera.near = size / 100;
+      camera.far = size * 100;
+      camera.updateProjectionMatrix();
+
+      const view = container.dataset.view;
+      let camPos;
+
+      
+      switch (view) {
+        case "top":
+          camPos = new THREE.Vector3(0, size, 0);
+          break;
+          
+        case "front":
+          camPos = new THREE.Vector3(0, 0, size);
+          break;
+          
+        case "side":
+          camPos = new THREE.Vector3(size, 0, 0);
+          break;
+          
+          case "iso":
+          camPos = new THREE.Vector3(1, 1, 1)
+              .normalize()
+              .multiplyScalar(size);
+          break;
+      }
+
+      
+      if (!camPos) {
+        const camX = parseFloat(container.dataset.camx);
+        const camY = parseFloat(container.dataset.camy);
+        const camZ = parseFloat(container.dataset.camz);
+
+        if (
+          Number.isFinite(camX) ||
+          Number.isFinite(camY) ||
+          Number.isFinite(camZ)
+        ) {
+          camPos = new THREE.Vector3(
+            Number.isFinite(camX) ? camX * size : 0,
+            Number.isFinite(camY) ? camY * size : size * 0.5,
+            Number.isFinite(camZ) ? camZ * size : size
+          );
+        }
+      }
+
+      
+      if (!camPos) {
+        camPos = new THREE.Vector3(1, 0.8, 1)
+              .normalize()
+              .multiplyScalar(size);
+      }
+        
+      camera.position.copy(camPos);
+      controls.target.set(0, 0, 0);
+      controls.update();
+    },
+    undefined,
+    (err) => console.error('GLB load error', err)
+  );
+
+  function animate() {
+    requestAnimationFrame(animate);
+    controls.update();
+    renderer.render(scene, camera);
+  }
+
+  animate();
+});
+</script>
+
+<p>The generated model is geometrically identical to the original one, but I refactored the code to match my current coding style. Here are the main differences.</p>
+<h4 id="very-descriptive-parameter-names">Very Descriptive Parameter Names</h4>
+<p>I prefer using very descriptive parameter names, like this:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># Model Parameters</span>
+</span></span><span class="line"><span class="cl"><span class="n">descriptive_var_name</span> <span class="o">=</span> <span class="n">value</span>   <span class="c1"># typer or unit, even more description about the parameters</span>
+</span></span></code></pre></div><p>The reason is simple. The boomer coding style of short, cryptic variable names work well while you&rsquo;re writing the code because everything is still fresh in your mind. The problem comes when you revisit the project three years later. By then, there&rsquo;s a good chance you won&rsquo;t remember what h, rc, or l2 were supposed to represent.</p>
+<h4 id="syntactic-sugar-for-boolean-operations">Syntactic Sugar for Boolean Operations</h4>
+<p>Ten years ago, a Boolean union between two solids was typically written like this:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">strainrelief</span> <span class="o">=</span> <span class="n">strainrelief</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">cone</span><span class="p">)</span><span class="o">.</span><span class="n">combine</span><span class="p">()</span>
+</span></span></code></pre></div><p>With modern operator overloading support, the same can be written as:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">strainrelief</span> <span class="o">=</span> <span class="n">fingergrip</span> <span class="o">+</span> <span class="n">cone</span> 
+</span></span></code></pre></div><p>I find this version both easier to read and quicker to type.</p>
+<p>Other usefull boolean operation and their respective syntactic sugar:</p>
+<pre tabindex="0"><code># Boolean Union
+r = a + b  is equivalent to r = a.union(b) and r = a | b
+
+# Boolean Cut
+r = a - b is equivalent to r = a.cut(b)
+
+# Boolean Intersection
+r = a * b is equivalent to r = a.intersect(b)
+</code></pre><h4 id="splitting-objects">Splitting Objects</h4>
+<p>CadQuery provides a method for splitting solids that is especially convenient when designing molds. It almost feels as if it was created specifically for this use case.</p>
+<p>Here&rsquo;s how I used it:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">right_mold</span> <span class="o">=</span> <span class="n">mold</span><span class="o">.</span><span class="n">faces</span><span class="p">(</span><span class="s2">&#34;&lt;X&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">workplane</span><span class="p">(</span><span class="o">-</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">keepTop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">left_mold</span> <span class="o">=</span> <span class="n">mold</span><span class="o">.</span><span class="n">faces</span><span class="p">(</span><span class="s2">&#34;&gt;X&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">workplane</span><span class="p">(</span><span class="o">-</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">keepTop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></span></code></pre></div><p>You select a face, offset the workplane to the desired cutting location (in this case, right through the middle), and call split(). That&rsquo;s it. If you want to keep the opposite half instead, you can use keepBottom=True.</p>
+<h4 id="sphere-primitive">Sphere Primitive</h4>
+<p>Back then, CadQuery didn&rsquo;t have a sphere primitive, so I had to improvise:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">sphere1</span> <span class="o">=</span> <span class="n">cq</span><span class="o">.</span><span class="n">Workplane</span><span class="p">(</span><span class="s2">&#34;ZY&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">5.201</span><span class="p">,</span><span class="mf">5.201</span><span class="p">,</span><span class="mf">5.201</span><span class="p">)</span> \
+</span></span><span class="line"><span class="cl">    <span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="s2">&#34;|Z&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mf">2.6</span><span class="p">)</span><span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="s2">&#34;|X&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="mf">2.6</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="o">-</span><span class="mi">12</span><span class="p">))</span>
+</span></span></code></pre></div><p>Nowadays there&rsquo;s a proper sphere primitive and needless to say, it is both cleaner and much more elegant:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">sphere_1</span><span class="o">=</span> <span class="n">cq</span><span class="o">.</span><span class="n">Workplane</span><span class="p">(</span><span class="s2">&#34;YZ&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="o">-</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">sphere</span><span class="p">(</span><span class="mf">2.5</span><span class="p">)</span>
+</span></span></code></pre></div><h4 id="general-overview">General Overview</h4>
+<p>Looking back, there are still many things that could be improved in this code. The biggest issue, in my opinion, is the number of hard-coded values. They make it difficult to change one parameter without breaking something else in the model.</p>
+<p>Nowadays, I put much more thought into the relationships between parameters. I try to tie them together so that the model remains robust even when dimensions change. To me, that is what parametric modeling should be.</p>
+<p>From a mechanical design perspective, there are also many possible improvements—far too many to discuss here.</p>
+<p>Nevertheless, the model accomplished its purpose at the time. More importantly, it gave me something physical that I could hold in my hands and evaluate. I could see what worked, what didn&rsquo;t, and what I would do differently next time. Looking back, it was an important step in developing both my CAD workflow and my engineering skills.</p>
+<h3 id="the-result">The Result</h3>
+<p>Here are a few pictures of the physical prototype from the original post on my former blog.</p>
+
+
+
+
+<img src="/blog/2026-08-01-cable-strain-relief/resin-injection-mold_hu_eb95d4c8e99773fb.jpg"
+     alt="resin injection mold"
+     style="max-width:100%; height:auto;"
+     loading="lazy">
+
+
+
+
+
+<img src="/blog/2026-08-01-cable-strain-relief/right-angle-miniplug_hu_5893dcc10a4295aa.png"
+     alt="plug after molding"
+     style="max-width:100%; height:auto;"
+     loading="lazy">
+
+<p>Thanks for reading,</p>
+<p>Edi</p>
+
+          </div>
+        </div>
+        
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row justify-content-center">
+
+    
+    
+    <div class="col-lg-8 mb-2 text-center">
+      <h6 class="widget-title mt-3">Send a Comment</h6>
+        <ul class="list-unstyled">
+          
+          
+          <li class="mb-2"><a class="text-dark" href="mailto:eddie.liberatoe@gmail.com"><i
+                              class="ti-email mr-3 text-primary"></i>eddie.liberatoe@gmail.com</a>
+          
+          </li>
+
+          
+          
+          
+          
+
+        </ul>
+    
+    </div>
+
+    
+    
+    
+
+    
+    
+
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+      
+    
+    
+    
+
+  
+    <div class="widget col-lg-8 border-top pt-3">
+        <ul class="list-inline">
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/3d-printing">3d printing</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/cadquery">Cadquery</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/electronics">Electronics</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/fea">Fea</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/games">Games</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/libfive">Libfive</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/lisp">Lisp</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/materials">Materials</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/maxima">Maxima</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/mechanics">Mechanics</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/music">Music</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/optics">Optics</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/puzzles">Puzzles</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/python">Python</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/repair">Repair</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/scheme">Scheme</a>
+            </li>
+            
+        </ul>
+    </div>
+
+
+<div class="col-lg-8 mb-4 border-top pt-3">
+  <div class="d-flex justify-content-between align-items-center">
+    <div>
+      
+        <i class="ti-location-pin mr-2 text-primary"></i>Zürich, Switzerland
+      
+    </div>
+
+    <div class="text-right">
+      &copy; 2026. All rights reserved
+    </div>
+  </div>
+</div>
+
+
+    </div>
+  </div>
+</footer>
+
+<script>
+  var indexURL = "https://eddieliberato.github.io/index.json"
+</script>
+
+<!-- JS Plugins -->
+
+<script src="https://eddieliberato.github.io/plugins/jQuery/jquery.min.js"></script>
+
+<script src="https://eddieliberato.github.io/plugins/bootstrap/bootstrap.min.js"></script>
+
+<script src="https://eddieliberato.github.io/plugins/search/fuse.min.js"></script>
+
+<script src="https://eddieliberato.github.io/plugins/search/mark.js"></script>
+
+<script src="https://eddieliberato.github.io/plugins/search/search.js"></script>
+
+
+<!-- Main Script -->
+
+<script src="https://eddieliberato.github.io/js/script.min.js"></script>
+</body>
+</html>

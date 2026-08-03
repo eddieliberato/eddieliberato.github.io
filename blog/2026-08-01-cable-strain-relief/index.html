@@ -133,7 +133,7 @@
 <p>The opening drawing you see above is a resin mold for a prototype of a right-angle strain relief for 3.5 mm audio plugs that I designed roughly ten years ago (around 2016–2017). At the time, I already had professional experience with point-and-click 3D CAD packages, but to me that was the past. Text-based CAD had to be the future. I wasn&rsquo;t anticipating the<a href="https://en.wikipedia.org/wiki/Large_language_model">Large Language Model</a> revolution, but I wanted to explore the possibility of having something similar to<a href="https://en.wikipedia.org/wiki/Test-driven_development">Test-Driven Development</a> for mechanical design.</p>
 <p>Think about an aircraft project and all its complexity. In aerospace, moving from the Imperial system to the Metric system is often seen as unfeasible because of all the issues that could arise from such a change. Now imagine a more utopian world where the entire project was text-based and all the tests were written accordingly. An<a href="https://en.wikipedia.org/wiki/AI_agent">AI agent</a> could analyze the project and quickly identify all the pain points that would emerge from such a large-scale refactoring.</p>
 <p>The aerospace industry is highly regulated, and for that reason it will probably never change, some might argue; I know, I have been there. But large engineering projects could, at least in principle, benefit from having their specifications expressed in a form that can be automatically verified. If the design evolves, the tests should tell you whether it still satisfies the requirements. That was my mindset at the time, and it was the reason I moved away from commercial, mouse-driven CAD packages.</p>
-<p>In that context, I simply wanted to gain more experience writing code to generate 3D models, and I happened to need a cable strain relief. I used CadQuery to create the mold for a resin prototype and posted it online. It was a very simple project, and my coding skills were still quite limited. Yet the internet somehow found it, liked it, and the rest is history.</p>
+<p>In that context, I simply wanted to gain more experience writing code to generate 3D models, and I was assigned to design a cable strain relief. I used CadQuery to create the mold for a resin prototype and posted it online. It was a very simple project, and my coding skills were still quite limited. Yet the internet somehow found it, liked it, and the rest is history.</p>
 <p>That model stayed on CadQuery&rsquo;s GitHub front page for many years and was only removed recently. Nevertheless, even today, almost ten years later, if you Google &ldquo;cadquery&rdquo; and switch to the Images tab, there&rsquo;s a good chance you&rsquo;ll still see that model.</p>
 
 
@@ -183,7 +183,6 @@
 </span></span><span class="line"><span class="cl"><span class="n">fingerGrip_l</span> <span class="o">=</span> <span class="mf">13.0</span>   <span class="c1"># mm, length of the hexagonal part</span>
 </span></span><span class="line"><span class="cl"><span class="n">fillet_back</span> <span class="o">=</span> <span class="mf">3.0</span>     <span class="c1"># mm, fillet at the back of the taper part (where the sprue goes)</span>
 </span></span><span class="line"><span class="cl"><span class="n">fillet_front</span> <span class="o">=</span> <span class="mf">1.0</span>    <span class="c1"># mm, fillet on the front face of the hex fingergrip (where the plug goes)</span>
-</span></span><span class="line"><span class="cl"><span class="n">backtaper_l</span> <span class="o">=</span> <span class="mf">10.0</span>    <span class="c1"># mm, controls how steep the taper on the back of the fingergrip is</span>
 </span></span><span class="line"><span class="cl"><span class="n">taper_angle</span> <span class="o">=</span> <span class="mf">25.0</span>    <span class="c1"># degress, controls how steep the taper on the back of the hexagon is</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1">## Mold model</span>
@@ -197,8 +196,8 @@
 </span></span><span class="line"><span class="cl"><span class="n">cutblock</span> <span class="o">=</span> <span class="n">cutblock</span><span class="o">.</span><span class="n">translate</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="n">fingerGrip_l</span><span class="o">-</span><span class="mf">4.0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">fingergrip</span> <span class="o">=</span> <span class="p">(</span><span class="n">cq</span><span class="o">.</span><span class="n">Workplane</span><span class="p">(</span><span class="s2">&#34;ZX&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">polygon</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="n">fingerGrip_OD</span><span class="p">,</span> <span class="n">forConstruction</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">              <span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="n">fingerGrip_l</span><span class="p">)</span><span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="s2">&#34;&lt;Y&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="n">fillet_front</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">              <span class="p">)</span>
+</span></span><span class="line"><span class="cl">                <span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="n">fingerGrip_l</span><span class="p">)</span><span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="s2">&#34;&lt;Y&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="n">fillet_front</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">                <span class="p">)</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1"># taper + fillet on the fingerGrip feature (sprue side)</span>
 </span></span><span class="line"><span class="cl"><span class="n">fingergrip</span> <span class="o">=</span> <span class="p">(</span><span class="n">fingergrip</span> <span class="o">-</span> <span class="n">cutblock</span><span class="p">)</span><span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="s2">&#34;&gt;Y&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">fillet</span><span class="p">(</span><span class="n">fillet_back</span><span class="p">)</span>
@@ -251,10 +250,10 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1"># Show</span>
 </span></span><span class="line"><span class="cl"><span class="n">show</span><span class="p">(</span><span class="n">left_mold</span><span class="p">,</span> <span class="n">right_mold</span><span class="p">)</span>
-</span></span></code></pre></div><p>This code generates only the mold halves, but in the visualization below I added the plug assembly just for fun.</p>
+</span></span></code></pre></div><p>For the 3D printing, I was only interested in the molds, but in the visualization below I added the plug assembly just for fun.</p>
 
 
-<div id="threejs-1785751016376438015"
+<div id="threejs-1785757919679628388"
      class="threejs-viewer"
      style="width: 100%;
             height: 400px;"
@@ -270,7 +269,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-const container = document.getElementById('threejs-1785751016376438015');
+const container = document.getElementById('threejs-1785757919679628388');
 
 requestAnimationFrame(() => {
   const width = container.offsetWidth || 600;
@@ -385,7 +384,7 @@ requestAnimationFrame(() => {
 });
 </script>
 
-<p>The generated model is geometrically identical to the original one, but I refactored the code to match my current coding style. Here are the main differences.</p>
+<p>This generated model is geometrically identical to the original one, but the code was refactored to match my current coding style. Here are the main differences.</p>
 <h4 id="very-descriptive-parameter-names">Very Descriptive Parameter Names</h4>
 <p>I prefer using very descriptive parameter names, like this:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># Model Parameters</span>

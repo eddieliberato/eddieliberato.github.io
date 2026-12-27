@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Science on Edi Liberato blog</title>
+		<link>http://localhost:1313/tags/science/</link>
+		<description>Recent content in Science on Edi Liberato blog</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/tags/science/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>High Accuracy Temperature Sensor Readout</title>
+				<link>http://localhost:1313/blog/2026-12-27-high-accuracy-temp-sensor/</link>
+				<pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/2026-12-27-high-accuracy-temp-sensor/</guid>
+				<description>&lt;p&gt;0.1℃ Accuracy 🤩, 0.01℃ Resolution 🤩, NIST traceability 🤩, I²C Interface 🤩, DFN8 package 🫠&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

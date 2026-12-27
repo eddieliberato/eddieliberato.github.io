@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en-us"><head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  <title>Edi Liberato blog</title>
+
+  <!-- mobile responsive meta -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="A high-accuracy temperature probe built around the Sensirion STS35, a custom flex PCB, and an STM32-based VFD readout and data logger.">
+  <meta name="author" content="Edi Liberato">
+  <meta name="generator" content="Hugo 0.172.4">
+
+  <!-- plugins -->
+  
+  <link rel="stylesheet" href="http://localhost:1313/plugins/bootstrap/bootstrap.min.css">
+  
+  <link rel="stylesheet" href="http://localhost:1313/plugins/themify-icons/themify-icons.css">
+  
+
+  <!-- Main Stylesheet -->
+  
+  <link rel="stylesheet" href="http://localhost:1313/scss/style.min.css" media="screen">
+
+  <!--Favicon-->
+  <link rel="shortcut icon" href="http://localhost:1313/images/favicon.png" type="image/x-icon">
+  <link rel="icon" href="http://localhost:1313/images/favicon.png" type="image/x-icon">
+
+  
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+ 
+  
+
+</head>
+
+<body>
+<!-- preloader start -->
+<div class="preloader">
+  
+</div>
+<!-- preloader end -->
+<!-- navigation -->
+<header class="navigation">
+  <div class="container">
+    
+    <nav class="navbar navbar-expand-lg navbar-white bg-transparent border-bottom pl-0">
+      <a class="navbar-brand mobile-view" href="http://localhost:1313/"><img class="img-fluid"
+          src="http://localhost:1313/images/logo.png" alt="Edi Liberato blog"></a>
+      <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navigation">
+        <i class="ti-menu"></i>
+      </button>
+
+      <div class="collapse navbar-collapse text-center" id="navigation">
+        <div class="desktop-view">
+          <ul class="navbar-nav mr-auto">
+            
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.youtube.com/user/eddiekvh"><i class="ti-youtube"></i></a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link" href="https://github.com/eddieliberato"><i class="ti-github"></i></a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.instagram.com/eddieliberato"><i class="ti-instagram"></i></a>
+            </li>
+            
+          </ul>
+        </div>
+
+        <a class="navbar-brand mx-auto desktop-view" href="http://localhost:1313/"><img class="img-fluid"
+            src="http://localhost:1313/images/logo.png" alt="Edi Liberato blog"></a>
+
+        <ul class="navbar-nav">
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="http://localhost:1313/about">About</a>
+          </li>
+          
+          
+        </ul>
+
+        
+        <!-- search -->
+        <div class="search pl-lg-4">
+          <button id="searchOpen" class="search-btn"><i class="ti-search"></i></button>
+          <div class="search-wrapper">
+            <form action="http://localhost:1313//search" class="h-100">
+              <input class="search-box px-4" id="search-query" name="s" type="search" placeholder="Type & Hit Enter...">
+            </form>
+            <button id="searchClose" class="search-close"><i class="ti-close text-dark"></i></button>
+          </div>
+        </div>
+        
+
+        
+      </div>
+    </nav>
+  </div>
+</header>
+<!-- /navigation -->
+
+<section class="section-sm">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 mx-auto">
+        
+        <a href="/categories/engineering"
+          class="text-primary">Engineering</a>
+        
+        <h2>High Accuracy Temperature Sensor Readout</h2>
+        <div class="mb-3 post-meta">
+          <span>By Edi Liberato</span>
+          
+          <span class="border-bottom border-primary px-2 mx-1"></span>
+          <span>27 December 2026</span>
+          
+        </div>
+        
+        <img src="http://localhost:1313/images/post/2026-12-high-accuracy-temp-sensor/vfd-temp-sensor.JPG" class="img mb-4" alt="High Accuracy Temperature Sensor Readout">
+        
+        <div class ="tags-border">
+          <div class="content mb-3">
+            <p>0.1℃ Accuracy 🤩, 0.01℃ Resolution 🤩, NIST traceability 🤩, I²C Interface 🤩, DFN8 package 🫠</p>
+<p>The specifications above are from a temperature sensor called <a href="https://sensirion.com/products/catalog/STS35-DIS">STS35-DIS from Sensirion</a>. It works from -40 to 125 ℃, but the awesome 0.1 ℃ typical accuracy only applies between 20 and 60 ℃. That range is short, but it is enough for what I need. The bigger problem for me was the package: a tiny 2.5 x 2.5 mm DFN8, obviously meant to be soldered to a PCB. What I wanted was something like a probe, which I could temporarily attach to any object whose thermal behaviour I want to measure.</p>
+<p>My solution was to make a flex PCB, solder the sensor to it, and MacGyver a readout / datalogger with an STM32 BlackPill and a 6-digit VFD (vacuum fluorescent display) I had lying around.</p>
+<div>
+    <h4>Table of Contents</h4>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#the-flex-pcb-probe">The flex PCB probe</a></li>
+    <li><a href="#why-not-just-use-a-metal-rod-probe">Why not just use a metal rod probe?</a></li>
+    <li><a href="#and-why-not-a-pt1000">And why not a Pt1000?</a></li>
+    <li><a href="#the-readout">The readout</a></li>
+    <li><a href="#in-use">In use</a></li>
+  </ul>
+</nav>
+</div>
+
+<h3 id="the-flex-pcb-probe">The flex PCB probe</h3>
+<p>I designed the flex breakout PCB in KiCad and had it made by a PCB fab in China. It cost $4 per board, considerably more than a 4-layer rigid PCB, but I have no complaints whatsoever about the quality. Overall, I am happy with how it turned out.</p>
+<p>The connector tab was designed around the <a href="https://www.amphenol-cs.com/product/66226040lf.html">single row, 8-position, 2.54 mm (0.100 in) pitch flex connector from Amphenol (66226-040LF)</a>. In my readout, however, I used a different one: the <a href="https://www.te.com/en/product-487925-1.html">487925-1 ZIF-LINE from TE Connectivity</a>. I much prefer it because it is a &ldquo;Zero Insertion Force&rdquo; (ZIF) connector, so the flex slides in and out without any force on the contacts.</p>
+<p>The ZIF was always my first choice, but I designed the PCB around the Amphenol connector on purpose, as it needs a longer tab. To use the ZIF, I simply trim the tab with scissors. This way the same PCB works with both connectors, and I can choose the best one for each project.</p>
+
+
+
+
+<img src="/blog/2026-12-27-high-accuracy-temp-sensor/st35-flex-BOB_hu_49961122a10bcf4f.png"
+     alt="STS35 flex breakout board"
+     style="max-width:100%; height:auto;"
+     loading="lazy">
+
+<h3 id="why-not-just-use-a-metal-rod-probe">Why not just use a metal rod probe?</h3>
+<p>A temperature sensor only ever measures its own temperature. The trick is to get it as close as possible to the temperature of the object, and this is where a thin flex PCB has some advantages over a sensor inside a metal rod:</p>
+<ul>
+<li><strong>It reacts faster.</strong> A metal rod has to heat up or cool down before the sensor inside it notices any change. The flex PCB and the tiny sensor have very little mass, so they follow the object much more closely. With a slow probe, a short temperature peak can look smaller than it really was, or be missed completely.</li>
+<li><strong>It disturbs the measurement less.</strong> Touching a small or light object with a big piece of metal changes its temperature. The rod absorbs heat from the object and also carries it away to the surrounding air, like a small heatsink. A thin plastic film with fine copper traces does this far less.</li>
+<li><strong>It fits better on surfaces.</strong> A round rod touches a flat surface only along a thin line. The flex PCB lies flat, bends around gentle curves, fits into narrow gaps and can be held in place with a piece of tape.</li>
+</ul>
+<p>It is not perfect, of course. A metal rod is much more robust, and it is still the better choice for putting into liquids or drilled holes.</p>
+<h3 id="and-why-not-a-pt1000">And why not a Pt1000?</h3>
+<p>The Pt1000 is the classic choice for accurate temperature measurements. It is a platinum resistor with 1000 Ω at 0 ℃, and its resistance increases by about 3.85 Ω per ℃. Small thin-film versions also have very little mass, so I could have built a similar probe with one. The main difference is everything that needs to go around the sensor:</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th>STS35</th>
+					<th>Pt1000</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Output</td>
+					<td>Digital, I²C</td>
+					<td>Resistance</td>
+			</tr>
+			<tr>
+					<td>Extra electronics</td>
+					<td>Pull-ups and a decoupling capacitor</td>
+					<td>Precise current source or reference resistor, plus a good ADC</td>
+			</tr>
+			<tr>
+					<td>Accuracy at 40 °C (sensor only)</td>
+					<td>±0.1 °C typical</td>
+					<td>±0.17 °C (class AA), ±0.23 °C (class A), ±0.5 °C (class B)</td>
+			</tr>
+			<tr>
+					<td>Range</td>
+					<td>-40 to 125 °C</td>
+					<td>Much wider, up to several hundred °C depending on the type</td>
+			</tr>
+			<tr>
+					<td>Cable</td>
+					<td>Short, because of I²C</td>
+					<td>Can be long, with 3 or 4 wires</td>
+			</tr>
+	</tbody>
+</table>
+<p>With a Pt1000, the sensor is only half of the job. A resolution of 0.01 ℃ means detecting a change of less than 0.04 Ω, and every error in the reference, the ADC and the cable adds to the error of the sensor. With only two wires, 1 Ω of cable resistance already shifts the reading by about 0.26 ℃.</p>
+<p>The STS35 takes care of all this internally. It&rsquo;s already calibrated, and all I have to do is read a temperature value over I²C.</p>
+<p>One important distinction: the Pt1000 figures above are tolerance limits, whereas the STS35&rsquo;s 0.1 °C specification is a typical accuracy value. A Pt1000 can also outperform the STS35 in terms of accuracy if you&rsquo;re skilled with analog electronics and have access to suitable temperature calibration equipment. Of course, you&rsquo;ll also have to build all the necessary measurement electronics yourself.</p>
+<p>Personally, I think the Pt1000 is the clear winner when you need to measure high temperatures. But when the required temperature range is between 20 and 60 °C, the STS35 offers excellent accuracy with considerably less work and no need for additional calibration equipment.</p>
+<h3 id="the-readout">The readout</h3>
+<p>The readout is implemented using a STM32 BlackPill, a microcontroller board that has that I always keep a few on my desk drawer. The firmware was written with <a href="https://libopencm3.org/">libopencm3</a>, which turned out great. The USB port is configured as a CDC device (a virtual serial port), so the USB-C cable not only powers the board but also provides a serial connection to a host computer, turning the readout into a data logger.</p>
+<p>There are therefore two ways to use it. Powered by something like a power bank, it works as a standalone thermometer, displaying the current temperature on the VFD. Connected to a computer, it can also log temperature data, which I can then use to plot the thermal behaviour of the device under test.</p>
+
+
+
+
+<img src="/blog/2026-12-27-high-accuracy-temp-sensor/st35-readout-montage2_hu_2c614329e9561374.JPG"
+     alt="Assembly of the readout on perfboard"
+     style="max-width:100%; height:auto;"
+     loading="lazy">
+
+<p>A standard perfboard is the &ldquo;glue&rdquo; that holds everything together: the connector, BlackPill, 2 pull up resistors, 1 ceramic cap, standoffs and VFD are all mounted on it. The wiring is simple and was done with my beloved wire-wrapping gun.</p>
+
+
+
+
+<img src="/blog/2026-12-27-high-accuracy-temp-sensor/wire-wrapping-gun_hu_ce106b3fc4f2644.JPG"
+     alt="Wire Wrapping tools"
+     style="max-width:100%; height:auto;"
+     loading="lazy">
+
+<h3 id="in-use">In use</h3>
+<p>The next photo shows the device logging the temperature of a rodent warmer, which is used as life support for rodents during <em>in vivo</em> experiments. Anesthetized animals cannot regulate their body temperature properly, so the warmer has to do it for them. That is why it matters how accurate and stable its temperature really is.</p>
+
+
+
+
+<img src="/blog/2026-12-27-high-accuracy-temp-sensor/data-logger-in-use_hu_74155313e8343fe4.JPG"
+     alt="Data logger measuring the temperature of a rodent warmer"
+     style="max-width:100%; height:auto;"
+     loading="lazy">
+
+<p>And this is the result of a one-hour test:</p>
+
+
+
+
+<img src="/blog/2026-12-27-high-accuracy-temp-sensor/stoelting-x1-1-hour-test_hu_4cec08b094fdb440.png"
+     alt="Temperature of the rodent warmer during a one-hour test"
+     style="max-width:100%; height:auto;"
+     loading="lazy">
+
+<p>As I suspected, this specific commercial warmer has a resonable overshoot: it goes around 7℃ above the target temperature before coming back down, and it takes far longer to stabilize than I would like.</p>
+<p>That is not the story I wanted to tell today, however, so I will leave it there.</p>
+<p>Thanks for reading,</p>
+<p>Edi</p>
+
+          </div>
+        </div>
+        
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row justify-content-center">
+
+    
+    
+    <div class="col-lg-8 mb-2 text-center">
+      <h6 class="widget-title mt-3">Send a Comment</h6>
+        <ul class="list-unstyled">
+          
+          
+          <li class="mb-2"><a class="text-dark" href="mailto:eddie.liberatoe@gmail.com"><i
+                              class="ti-email mr-3 text-primary"></i>eddie.liberatoe@gmail.com</a>
+          
+          </li>
+
+          
+          
+          
+          
+
+        </ul>
+    
+    </div>
+
+    
+    
+    
+
+    
+    
+
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+      
+    
+    
+    
+
+  
+    <div class="widget col-lg-8 border-top pt-3">
+        <ul class="list-inline">
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/3d-printing">3d printing</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/cadquery">Cadquery</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/electronics">Electronics</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/embedded">Embedded</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/fea">Fea</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/games">Games</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/libfive">Libfive</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/lisp">Lisp</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/materials">Materials</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/maxima">Maxima</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/mechanics">Mechanics</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/music">Music</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/optics">Optics</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/puzzles">Puzzles</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/python">Python</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/repair">Repair</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/scheme">Scheme</a>
+            </li>
+            <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
+                                            href="/tags/science">Science</a>
+            </li>
+            
+        </ul>
+    </div>
+
+
+<div class="col-lg-8 mb-4 border-top pt-3">
+  <div class="d-flex justify-content-between align-items-center">
+    <div>
+      
+        <i class="ti-location-pin mr-2 text-primary"></i>Zürich, Switzerland
+      
+    </div>
+
+    <div class="text-right">
+      &copy; 2026. All rights reserved
+    </div>
+  </div>
+</div>
+
+
+    </div>
+  </div>
+</footer>
+
+<script>
+  var indexURL = "http://localhost:1313/index.json"
+</script>
+
+<!-- JS Plugins -->
+
+<script src="http://localhost:1313/plugins/jQuery/jquery.min.js"></script>
+
+<script src="http://localhost:1313/plugins/bootstrap/bootstrap.min.js"></script>
+
+<script src="http://localhost:1313/plugins/search/fuse.min.js"></script>
+
+<script src="http://localhost:1313/plugins/search/mark.js"></script>
+
+<script src="http://localhost:1313/plugins/search/search.js"></script>
+
+
+<!-- Main Script -->
+
+<script src="http://localhost:1313/js/script.min.js"></script>
+</body>
+</html>

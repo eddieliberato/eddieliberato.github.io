@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <meta name="description" content="CadQuery model for an audio cable strain relief resin injection mold, revisited ten years later with reflections on parametric CAD, code quality, and engineering.">
   <meta name="author" content="Edi Liberato">
-  <meta name="generator" content="Hugo 0.164.0">
+  <meta name="generator" content="Hugo 0.172.4">
 
   <!-- plugins -->
   
@@ -139,13 +139,13 @@
 
 
 
-<img src="/blog/2026-08-01-cable-strain-relief/cadquery-on-google_hu_adf145a0b6a9251e.png"
+<img src="/blog/2026-08-01-cable-strain-relief/cadquery-on-google_hu_565538b8e3c7f6b8.png"
      alt="cadquery on google images"
      style="max-width:100%; height:auto;"
      loading="lazy">
 
 <p>To be more explicit about why I write blog posts: <strong>people might find interesting the same things that I find interesting.</strong></p>
-<p>Sometimes it&rsquo;s fun to randomly stumble across something you created years ago. A good example of this is the<a href="https://enganddesign.blogspot.com/2013/05/fator-de-compressibilidade-para-o-ar.html">HP-50g code to compute air compressibility factor</a> that I&rsquo;ve written in<a href="https://en.wikipedia.org/wiki/RPL_(programming_language)">RPL</a> around 2010. At some point, someone found it and uploaded it to<a href="https://www.hpcalc.org/details/7404">hpcalc.org</a>.</p>
+<p>Sometimes it&rsquo;s fun to randomly stumble across something you created years ago. A good example of this is the<a href="https://enganddesign.blogspot.com/2013/05/fator-de-compressibilidade-para-o-ar.html">HP-50g code to compute air compressibility factor</a> that I&rsquo;ve written in<a href="https://en.wikipedia.org/wiki/RPL_%28programming_language%29">RPL</a> around 2010. At some point, someone found it and uploaded it to<a href="https://www.hpcalc.org/details/7404">hpcalc.org</a>.</p>
 <pre tabindex="0"><code>&lt;&lt; HEAD(INFORM(&#34;air compressibility factor&#34;,{{&#34;T:&#34;,&#34;Kelvin&#34;,0},{&#34;P:&#34;,&#34;bar&#34;,0}},{1,0},{},{})) \-&gt; L
     &lt;&lt; L(1) -&gt; T
         &lt;&lt; L(2) -&gt; P
@@ -253,7 +253,7 @@
 </span></span></code></pre></div><p>For the 3D printing, I was only interested in the molds, but in the visualization below I added the plug assembly just for fun.</p>
 
 
-<div id="threejs-1786020050980334491"
+<div id="threejs-1798368561017763358"
      class="threejs-viewer"
      style="width: 100%;
             height: 400px;"
@@ -269,7 +269,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-const container = document.getElementById('threejs-1786020050980334491');
+const container = document.getElementById('threejs-1798368561017763358');
 
 requestAnimationFrame(() => {
   const width = container.offsetWidth || 600;
@@ -437,7 +437,7 @@ r = a * b is equivalent to r = a.intersect(b)
 
 
 
-<img src="/blog/2026-08-01-cable-strain-relief/right-angle-miniplug_hu_5893dcc10a4295aa.png"
+<img src="/blog/2026-08-01-cable-strain-relief/right-angle-miniplug_hu_8a094d125293034b.png"
      alt="plug after molding"
      style="max-width:100%; height:auto;"
      loading="lazy">

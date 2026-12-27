@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <meta name="description" content="Build a simple Raspberry Pi optical breadboard mount with CadQuery and 3D printing. A fast, minimal solution for prototyping setups">
   <meta name="author" content="Edi Liberato">
-  <meta name="generator" content="Hugo 0.164.0">
+  <meta name="generator" content="Hugo 0.172.4">
 
   <!-- plugins -->
   
@@ -139,7 +139,7 @@
 <p>Fifteen minutes of CAD, half an hour of 3D printing (for the pair), and this was the result:</p>
 
 
-<div id="threejs-1786020050975972376"
+<div id="threejs-1798368561015897093"
      class="threejs-viewer"
      style="width: 100%;
             height: 400px;"
@@ -155,7 +155,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-const container = document.getElementById('threejs-1786020050975972376');
+const container = document.getElementById('threejs-1798368561015897093');
 
 requestAnimationFrame(() => {
   const width = container.offsetWidth || 600;
@@ -334,7 +334,7 @@ requestAnimationFrame(() => {
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="o">.</span><span class="n">spline</span><span class="p">([(</span><span class="n">slot_depth</span><span class="p">,</span> <span class="n">total_height</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">bt_thick</span><span class="o">+</span><span class="n">plate_thick</span><span class="o">+</span><span class="n">ph_offset</span><span class="p">)],</span>
 </span></span><span class="line"><span class="cl">        <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)],</span> <span class="kc">False</span><span class="p">)</span>
 </span></span></code></pre></div><p>This is illustrated on the figure on the left. Just as an auxiliary example, on the right figure we see the output <strong>if</strong> the vector at the end point would point straight at negative direction along X axis (-1, 0).</p>
-<p><img src="spline-example.svg" alt="spline example"></p>
+<p><img src="/blog/2026-05-01-rpi-support/spline-example.svg" alt="spline example"></p>
 <p>The boolen False in the end is about the &ldquo;periodic&rdquo; argument. One uses</p>
 <ul>
 <li><strong>False</strong> → to get open curves, as in <strong>&ldquo;draw a curve from A to B&rdquo;</strong></li>
@@ -364,7 +364,7 @@ requestAnimationFrame(() => {
 <p>Standoffs makes it easy to mount different add-on boards on top of the Pi.</p>
 <p>As the mount itself just attaches to the edge of the plate, it wastes almost no space on the breadboard. Furthermore, it is easy and convenient to relocate when the setup changes as no tools are needed. 😎</p>
 <p>📎 <strong>Download:</strong>
-<a href="rpi-breadboard-support.zip">Raspberry Pi Optical Breadboard Mount</a></p>
+<a href="/blog/2026-05-01-rpi-support/rpi-breadboard-support.zip">Raspberry Pi Optical Breadboard Mount</a></p>
 <h4 id="post-scriptum"><em>Post Scriptum</em></h4>
 <p>The initial quote by<a href="https://en.wikipedia.org/wiki/Terry_A._Davis">Terry A. Davis</a>, as seen on this<a href="https://www.youtube.com/watch?v=k0qmkQGqpM8">youtube cut</a>, in full:</p>
 <blockquote>

@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <meta name="description" content="3d printed connectors to make plywood structures">
   <meta name="author" content="Edi Liberato">
-  <meta name="generator" content="Hugo 0.164.0">
+  <meta name="generator" content="Hugo 0.172.4">
 
   <!-- plugins -->
   
@@ -136,7 +136,7 @@
 <p>While everything could arguably be implemented using only boolean operations on 3D features, it was more straighfoward to do it using the 2D sketch methods.</p>
 
 
-<div id="threejs-1786020050976042408"
+<div id="threejs-1798368561016372910"
      class="threejs-viewer"
      style="width: 100%;
             height: 400px;"
@@ -152,7 +152,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-const container = document.getElementById('threejs-1786020050976042408');
+const container = document.getElementById('threejs-1798368561016372910');
 
 requestAnimationFrame(() => {
   const width = container.offsetWidth || 600;
@@ -286,11 +286,11 @@ requestAnimationFrame(() => {
 </span></span><span class="line"><span class="cl"><span class="n">relief_radius</span> <span class="o">=</span> <span class="mf">1.0</span>     <span class="c1"># mm, radius of the semi-holes to relief vertices stress concentration</span>
 </span></span><span class="line"><span class="cl"><span class="n">magic_margin</span> <span class="o">=</span> <span class="mf">0.5</span>      <span class="c1"># mm, clearance on the diagonal gaps for proper clamping </span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># Bracket hardware parameters (couterbore for the screw)</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Bracket hardware parameters (counterbore for the screw)</span>
 </span></span><span class="line"><span class="cl"><span class="n">screw_clearance</span> <span class="o">=</span> <span class="mf">6.5</span>   <span class="c1"># mm, diameter of the screw + some fit clearance (M6 = 6.5 | M4 = 4.2)</span>
 </span></span><span class="line"><span class="cl"><span class="n">screwHead_height</span> <span class="o">=</span> <span class="mf">6.0</span>  <span class="c1"># mm, screw head height (M6 = 6.0 | M4 = 4.0)</span>
 </span></span><span class="line"><span class="cl"><span class="n">cBore_diameter</span> <span class="o">=</span> <span class="mf">11.0</span>   <span class="c1"># mm, screw cap diameter + some fit clearance (M6 = 11.0 | M4 = 7.5)</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># </span>
+</span></span><span class="line"><span class="cl"> 
 </span></span><span class="line"><span class="cl"><span class="c1"># Jaw hardware parameters (hex nut slot)</span>
 </span></span><span class="line"><span class="cl"><span class="n">nut_width_AC</span> <span class="o">=</span> <span class="mf">11.5</span>     <span class="c1"># mm, width across corners (circumscribed diameter)(M6 = 11.5 | M4 = 8.5)</span>
 </span></span><span class="line"><span class="cl"><span class="n">nut_thickness</span> <span class="o">=</span> <span class="mf">5.0</span>     <span class="c1"># mm, nut thickness  (M6 = 5.0 | M4 = 3.5)</span>
@@ -401,7 +401,7 @@ requestAnimationFrame(() => {
 </p>
 <p>I used 12 mm plywood, 6 mm hardware and a special high toughness PLA. Considering it has no bracing, it’s reasonably strong and stable. Overall, I’m very happy with it — my turntable, along with books and loads of random stuff, regularly sit on top of it without any issues.</p>
 <p>📎 <strong>Download:</strong>
-<a href="3d-print-plywood-bracket.zip">Plywood Bracket - M6 step file</a></p>
+<a href="/blog/2026-02-01-plywood-bracket-revisited/3d-print-plywood-bracket.zip">Plywood Bracket - M6 step file</a></p>
 
           </div>
         </div>

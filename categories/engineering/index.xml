@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Wed, 01 Jul 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://eddieliberato.github.io/categories/engineering/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>High Accuracy Temperature Sensor Readout</title>
+				<link>https://eddieliberato.github.io/blog/2026-12-27-high-accuracy-temp-sensor/</link>
+				<pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://eddieliberato.github.io/blog/2026-12-27-high-accuracy-temp-sensor/</guid>
+				<description>&lt;p&gt;0.1℃ Accuracy 🤩, 0.01℃ Resolution 🤩, NIST traceability 🤩, I²C Interface 🤩, DFN8 package 🫠&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Infinite Resistors Grid</title>
 				<link>https://eddieliberato.github.io/blog/2026-07-01-infinite-resistor/</link>
